@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Radar for Monyz | Om Ji Kesharwani</title>
+<meta name="description" content="17 payments companies that raised from October to December 2026, scored for fit with Monyz. Built by Om Ji Kesharwani.">
+<meta property="og:title" content="Client Radar for Monyz">
+<meta property="og:description" content="17 payments companies that just raised, scored for fit, with 3 ready-to-post drafts. By Om Ji Kesharwani.">
+<meta property="og:image" content="https://omkesharwani.vercel.app/monyz-og.png">
+<meta property="og:url" content="https://omkesharwani.vercel.app/monyz/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#18ff8f;--gd:#0bd673;--k:#0a0a0a;--bg:light-dark(#ffffff,#0b0b0b);--bg2:light-dark(#f3f5f2,#141614);--ink:light-dark(#0a0a0a,#f2f3f1);--mut:light-dark(#545954,#a3a9a4);--line:light-dark(#dfe3de,#262a27);--card:light-dark(#ffffff,#121412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.2px}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0;font-size:17px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+@media(max-width:480px){.top small{display:none}}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--g);color:var(--k);display:grid;place-items:center;font:20px/1 Anton,Impact,sans-serif;flex:none}
+.top b{font-weight:700}.top small{color:#9aa19c;font-size:13px}
+.nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.nav a{text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px;color:#d9ddd9;white-space:nowrap}
+.nav a:hover{background:#1d211e;color:var(--g)}
+@media(max-width:720px){.nav{display:none}}
+</style>
+<header class="top">
+  <div class="logo" aria-hidden="true">MO</div>
+  <div><b>Client radar</b> <small>· by Om Ji Kesharwani, for Monyz</small></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#radar">Radar</a><a href="#posts">Post drafts</a><a href="#method">Scoring</a><a href="#next">What I'd build</a>
+  </nav>
+</header>
+
+<style>
+.hero{background:var(--g);color:var(--k)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,84px);text-transform:uppercase}
+.hero .lede{color:#0d3b22;font-size:18px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:28px;padding-top:20px;border-top:2px solid var(--k)}
+.kpis div{display:flex;flex-direction:column}
+.kpis b{font:clamp(34px,4.6vw,52px)/1 Anton,Impact,sans-serif}
+.kpis span{font-size:14px;color:#0d3b22;font-weight:600}
+.scope{background:var(--k);border-radius:28px;padding:clamp(12px,2vw,22px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.scope svg{display:block;width:100%;height:auto}
+.scope p{color:#9aa19c;font-size:13px;margin:8px 4px 0}
+.sweep{transform-origin:50% 50%;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{cursor:pointer}
+.dot circle.c{transition:r .2s}
+.dot:hover circle.c,.dot:focus circle.c{r:9}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>17 payments companies just raised. Here's who Monyz should pitch next.</h1>
+      <p class="lede">Every round below was announced between October and December 2026, checked against a public source, and scored for fit with Monyz's media and growth offer. Fresh capital is the moment a fintech starts paying to get famous.</p>
+      <div class="kpis">
+        <div><b id="kN">17</b><span>funded companies</span></div>
+        <div><b id="kSum"></b><span>disclosed, plus €12M</span></div>
+        <div><b id="kTop"></b><span id="kTopN">top fit score</span></div>
+      </div>
+    </div>
+    <div class="scope">
+      <svg id="radarSvg" viewBox="0 0 400 400" role="img" aria-label="Radar of 17 companies; closer to the centre means a stronger fit"></svg>
+      <p>Closer to the centre = stronger fit. Tap a dot to jump to the company.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{background:var(--bg)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.flow div{padding:22px 22px 26px;border-right:2px solid var(--ink)}
+.flow div:last-child{border-right:0;background:var(--g);color:var(--k)}
+.flow b{display:block;font:30px/1.05 Anton,Impact,sans-serif;margin-bottom:8px}
+.flow p{margin:0;color:inherit;opacity:.85}
+.clients{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mut);font-size:15px}
+.clients span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);font-weight:600;font-size:14px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:0;border-bottom:2px solid var(--ink)}.flow div:last-child{border-bottom:0}}
+</style>
+<section class="band why">
+  <div class="wrap">
+    <h2>Funding is the buying signal</h2>
+    <p class="lede">Monyz sells attention that converts into deals. The best time to sell it is right after a payments company closes a round and has to show investors growth.</p>
+    <div class="flow">
+      <div><b>Round closes</b><p>New money, new targets, a board asking for pipeline.</p></div>
+      <div><b>Budget unlocks</b><p>Brand, events and content get funded, usually within a quarter or two.</p></div>
+      <div><b>Monyz pitches first</b><p>Before the agencies do. Media distribution plus executive intros.</p></div>
+    </div>
+    <div class="clients">Same profile as the brands already on monyz.co:
+      <span>Getnet</span><span>Breeze</span><span>DEUNA</span><span>Dfns</span><span>VGS</span><span>Payplug</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.list{background:var(--bg2)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--k);color:var(--g);border-color:var(--k)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--g);color:var(--k);border-color:var(--g)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--g);color:var(--k);border-color:var(--g)}}
+.ctl{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.ctl input,.ctl select{min-height:44px;font:16px Inter,sans-serif;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.ctl input{width:min(220px,60vw)}
+@media(max-width:600px){.ctl{margin-left:0;width:100%}.ctl input,.ctl select{flex:1 1 140px;width:auto}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:84px;transition:border-color .2s,box-shadow .2s}
+.card.hit{border-color:var(--gd);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 40%,transparent)}
+.ch{display:flex;gap:14px;align-items:flex-start}
+.sc{flex:none;width:58px;height:58px;border-radius:16px;background:var(--k);color:var(--g);display:grid;place-items:center;font:26px/1 Anton,Impact,sans-serif}
+.card h3{font-size:28px}
+.meta{font-size:14px;color:var(--mut)}
+.amt{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.amt b{font:24px/1 Anton,Impact,sans-serif;color:var(--ink)}
+.amt span{color:var(--mut);align-self:end}
+.card p{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--g) 30%,var(--card));color:var(--ink)}
+.pitch{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:15px}
+.pitch strong{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.brk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.brk i{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.brk i u{display:block;height:100%;background:var(--gd)}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--ink);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+<section class="band list" id="radar">
+  <div class="wrap">
+    <h2>The radar, ranked by fit</h2>
+    <p class="lede">Each card shows the round, what the company does, the angle Monyz could pitch, and how the score was built. Every round links to where it was reported.</p>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Filter by theme"></div>
+      <div class="ctl">
+        <input id="q" type="search" placeholder="Search company or city" aria-label="Search companies">
+        <select id="sort" aria-label="Sort by">
+          <option value="fit">Sort: best fit</option>
+          <option value="amt">Sort: biggest round</option>
+          <option value="new">Sort: newest</option>
+        </select>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.posts{background:var(--k);color:#f2f3f1}
+.posts .lede{color:#a3a9a4}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.post{background:#fff;color:#191919;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;gap:10px;align-items:center}
+.ph .logo{width:44px;height:44px;border-radius:50%}
+.ph b{display:block;font-size:15px}.ph small{color:#666;font-size:13px}
+.post pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0;flex:1}
+.copy{min-height:44px;border-radius:12px;border:0;background:var(--g);color:var(--k);font-weight:700}
+.note{font-size:13px;color:#a3a9a4;margin-top:16px}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band posts" id="posts">
+  <div class="wrap">
+    <h2>Three posts, ready for Monday</h2>
+    <p class="lede">Drafts written in the "follow the money" format: a hook, the numbers, why it matters, the source. Each one doubles as a warm opener to that company's marketing team.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note">Sample drafts written by me for this proposal. Facts come from the linked sources; the wording is mine and would need Arthur's voice pass.</p>
+  </div>
+</section>
+
+<style>
+.method{background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:30px;align-items:start}
+.w{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.w div b{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+.w div b em{font:normal 22px/1 Anton,Impact,sans-serif}
+.w i{display:block;height:14px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.w i u{display:block;height:100%;background:var(--k)}
+:root[data-theme=dark] .w i u{background:var(--g)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .w i u{background:var(--g)}}
+.w p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.dist{background:var(--bg2);border-radius:20px;padding:20px}
+.dist h3{font-size:26px;margin-bottom:12px}
+.drow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.drow i{height:18px;border-radius:6px;background:var(--line);overflow:hidden;display:block}
+.drow i u{display:block;height:100%;background:var(--gd)}
+.drow span:last-child{text-align:end;font-weight:700}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band method" id="method">
+  <div class="wrap">
+    <h2>How a company earns its score</h2>
+    <p class="lede">A 100-point score, simple enough to explain on a call and easy to automate.</p>
+    <div class="mgrid">
+      <div class="w">
+        <div><b>Payments at the core <em>40</em></b><i><u style="width:100%"></u></i><p>Monyz's edge is making payments famous. Checkout, rails, cards and stablecoins score highest.</p></div>
+        <div><b>Stage sweet spot <em>25</em></b><i><u style="width:62.5%"></u></i><p>Series A and B score full marks: big enough to pay, small enough to need a louder voice.</p></div>
+        <div><b>Freshness <em>20</em></b><i><u style="width:50%"></u></i><p>December rounds get 20, November 16, October 12. Budgets get spent fast after a raise.</p></div>
+        <div><b>Story angle <em>15</em></b><i><u style="width:37.5%"></u></i><p>Is there a hook people will stop scrolling for? Tether as an investor, ex-SWIFT founders, AI agents.</p></div>
+      </div>
+      <div class="dist">
+        <h3>Where the 17 landed</h3>
+        <div id="dist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{background:var(--g);color:var(--k)}
+.next .lede{color:#0d3b22}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.step{background:var(--k);color:#f2f3f1;border-radius:20px;padding:20px}
+.step small{color:var(--g);font-weight:700;font-size:14px}
+.step h3{font-size:26px;margin:6px 0 8px}
+.step p{margin:0;color:#c9cec9;font-size:15px}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-weight:600}
+.cta a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--k);color:var(--g);text-decoration:none}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band next" id="next">
+  <div class="wrap">
+    <h2>What I'd turn this into in my first month</h2>
+    <p class="lede">This page was built by hand once. The value is making it run every week without anyone touching it.</p>
+    <div class="steps">
+      <div class="step"><small>Week 1</small><h3>Auto-refresh</h3><p>A scheduled script pulls new payments rounds from public funding feeds and press releases, and drops duplicates.</p></div>
+      <div class="step"><small>Week 2</small><h3>Auto-score</h3><p>The 100-point score runs on every new round. Anything above 85 pings the team the same day.</p></div>
+      <div class="step"><small>Week 3</small><h3>Draft the post</h3><p>An AI first draft in the house format with sources attached, so the team edits instead of writing from zero.</p></div>
+      <div class="step"><small>Week 4</small><h3>Close the loop</h3><p>Push leads into the CRM, then match them against LinkedIn's own analytics export to see which targets already engage.</p></div>
+    </div>
+    <div class="cta"><span>Built by Om Ji Kesharwani, 4th year B.Tech CSE.</span><a href="https://www.linkedin.com/in/omkesharwanidev/" target="_blank" rel="noopener">LinkedIn</a><a href="https://omkesharwani.vercel.app/" target="_blank" rel="noopener">Portfolio</a><span>Data checked on 26 December 2026. Independent proposal, not affiliated with or endorsed by Monyz.</span></div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--bg);color:var(--mut);font-size:14px}
+.foot h3{font-size:24px;color:var(--ink);margin-bottom:10px}
+.foot ul{columns:2 280px;margin:0;padding-left:18px}
+.foot li{margin:4px 0;break-inside:avoid}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <h3>Sources</h3>
+    <ul id="srcs"></ul>
+  </div>
+</footer>
+
+<script>
+{
+const T={stable:'Stablecoin & crypto',cards:'Cards & spend',xb:'Cross-border & risk',b2b:'B2B & banking infra',merch:'Merchants & consumers'};
+const S={
+fortune:['Fortune, 16 Dec 2026','https://fortune.com/2026/12/16/stablecoin-startup-coinflow-42-million-payouts-for-agent-shopping/'],
+si:['Stablecoin Insider','https://stablecoininsider.org/coinflow-42-million-raise-stablecoin-settlement-ai-agents/'],
+fg:['FinTech Global, funding rounds','https://fintech.global/category/fintech-news/fintech-investments/'],
+fq:['Fintiqa, December 2026 rounds','https://fintiqa.com/research/fintech-funding-rounds-december-2026'],
+fqn:['Fintiqa, November 2026 rounds','https://fintiqa.com/research/fintech-funding-rounds-november-2026'],
+cr:['CryptoRank, 2026 recap','https://cryptorank.io/insights/reports/crypto-fundraising-recap-2026-overview'],
+zi:['Wikipedia, Ziina','https://en.wikipedia.org/wiki/Ziina'],
+sm:['Startup Meridian, November 2026','https://startupmeridian.com/funding/2026-11'],
+im:['FinTech Global, 13 Nov 2026','https://fintech.global/2026/11/13/over-600m-was-raised-across-14-deals-this-week/'],
+ff:['FinTech Futures, November top five','https://www.fintechfutures.com/venture-capital-funding/november-2026-top-five-fintech-funding-stories-of-the-month'],
+fd:['FiDi Times, November deals','https://www.fiditimes.com/fintech-deals-november-2026/'],
+pr1:['Postround, week of 18 Oct','https://postround.substack.com/p/series-a-activity-week-of-october-eaa'],
+pr2:['Postround, week of 4 Oct','https://postround.substack.com/p/series-a-activity-week-of-october-176'],
+tn:['Tech:NYC, Series A October','https://www.technyc.org/insights/blog/series-a-october-2026'],
+rf:['Recent Funding, Series A list','https://recentfunding.com/blog/series-a-funding/'],
+dsa:['DealStreetAsia, 5 Oct 2026','https://www.dealstreetasia.com/stories/sg-fintech-startup-ipid-raises-16m-in-series-a-funding-497091']
+};
+const D=[
+{n:'Coinflow',a:'$42M',u:42,r:'Strategic round',l:'HSG',d:'2026-12-16',hq:'Chicago, US',t:'stable',w:'Lets merchants take cards and wire transfers, then settle through stablecoin infrastructure. Pitching payouts fast enough for AI-agent shopping. Valued above $500M.',y:'A headline-ready story: agents buy in seconds, merchants still wait days. It now needs merchants and partners to hear it.',s:[40,22,20,15],src:['fortune','si']},
+{n:'Ziina',a:'$52M',u:52,r:'Series B',l:'Altos Ventures, Spice Expeditions',d:'2026-11-30',hq:'Dubai, UAE',t:'merch',w:'Payments for UAE businesses and people: payment links, QR codes, Tap to Pay and peer-to-peer transfers. Series A was $22M in 2024.',y:'Fresh Series B after new central bank approvals. The moment to tell a Gulf growth story to merchants and partners.',s:[38,25,16,13],src:['zi','sm']},
+{n:'IPID',a:'$16M',u:16,r:'Series A',l:'Foundation Capital, with Citi and HSBC',d:'2026-10-05',hq:'Singapore',t:'xb',w:'Checks the account before money moves, so banks and payment firms send fewer failed, fraudulent or misdirected payments. Founded in 2021 by former SWIFT staff.',y:'Bank-backed, a crisp problem, a great founder story. Perfect explainer content for payments people.',s:[38,25,12,15],src:['dsa']},
+{n:'Karta',a:'$50M',u:50,r:'Series B',l:'Norwest',d:'2026-12-15',dd:'Dec 2026',hq:'US',t:'cards',w:'A US charge card for international travellers, issued with stablecoin payments company Rain. $65M of venture funding in 2026 alone.',y:'Second round in one year means growth targets. A consumer card lives or dies on awareness.',s:[32,25,20,13],src:['cr']},
+{n:'Mural',a:'$15M',u:15,r:'Series A',l:'Tether',d:'2026-10-20',hq:'New York, US',lp:1,t:'stable',w:'Instant global payments on blockchain and stablecoin rails, built for cross-border flows.',y:'Tether leading the round is a headline by itself. Same city as Monyz.',s:[37,25,12,14],src:['pr1','tn']},
+{n:'Hyperlayer',a:'$26.1M',u:26.1,r:'Series A',l:'Flintlock Capital',d:'2026-10-22',hq:'London, UK',t:'merch',w:'Payments technology that reshapes wallets and loyalty programmes.',y:'Loyalty and wallets are consumer-visible. Series A is when brand starts to matter to buyers.',s:[36,25,12,13],src:['pr1']},
+{n:'GoDutch',a:'€12M+',u:0,r:'Series A',l:'Not stated',d:'2026-12-18',hq:'Netherlands',t:'b2b',w:'Business banking for Dutch entrepreneurs, now building its own payment infrastructure. Its first major institutional round.',y:'First institutional money usually funds the first real marketing push. Owning the rails is a story worth telling.',s:[30,25,20,10],src:['fg']},
+{n:'Acclaim',a:'$7.4M',u:7.4,r:'Seed',l:'Not stated',d:'2026-12-21',hq:'Europe',t:'b2b',w:'Rebuilding payments infrastructure for insurance carriers, where payment sprawl is the norm.',y:'Unglamorous and huge: exactly the overlooked corner of fintech Monyz says it makes people watch.',s:[35,18,20,12],src:['fq','fg']},
+{n:'Imprint',a:'$130M',u:130,r:'Round not disclosed',l:'Khosla Ventures',d:'2026-11-12',dd:'Nov 2026',hq:'New York, US',t:'cards',w:'A co-branded credit card platform for brands. Valued at about $1.9B.',y:'Co-brand cards run on brand visibility, and Imprint is a New York neighbour.',s:[35,18,16,14],src:['im']},
+{n:'CapitalOS',a:'$21.9M',u:21.9,r:'Series A',l:'Not stated',d:'2026-10-21',hq:'HQ not stated',t:'stable',w:'Payments and stablecoins, per its Series A listing.',y:'Stablecoins are Arthur\u2019s home turf; he has already discussed adoption with Visa\u2019s stablecoin team.',s:[34,25,12,10],src:['rf']},
+{n:'Kontempo',a:'$10.5M',u:10.5,r:'Series A',l:'IGNIA, Portage',d:'2026-10-07',hq:'Mexico City, MX',t:'b2b',w:'B2B payments for the industrial sector, with flexible payment terms.',y:'LatAm B2B payments is crowded. DEUNA already proves Monyz works in the region.',s:[34,25,12,10],src:['pr2']},
+{n:'Pliant',a:'$80M',u:80,r:'Series C',l:'Not stated',d:'2026-11-05',hq:'Berlin, DE',t:'cards',w:'Corporate credit cards and payment tools for businesses.',y:'Series C budgets are real, and the European corporate card fight is loud.',s:[33,20,16,11],src:['fqn']},
+{n:'FaceSign',a:'$3.7M',u:3.7,r:'Seed',l:'Not stated',d:'2026-12-17',hq:'North America',t:'xb',w:'AI video checks that verify users for payments, at about $1 per session.',y:'AI plus fraud is the hottest pairing in payments. An early team needs credibility with buyers fast.',s:[28,15,20,14],src:['fq']},
+{n:'Finmid',a:'$19.1M',u:19.1,r:'Series A',l:'Big Pi Ventures, Main Set',d:'2026-10-06',hq:'Berlin, DE',t:'b2b',w:'Embedded lending infrastructure that puts financial services inside other products.',y:'Embedded finance sells through partners, and partners pick the name they already know.',s:[28,25,12,10],src:['pr2']},
+{n:'Synctera',a:'$24M',u:24,r:'Round not stated',l:'Not stated',d:'2026-11-06',dd:'Nov 2026',hq:'US',t:'b2b',w:'Banking tech and core systems for companies launching financial products.',y:'Infra buyers are fintech founders, the exact audience Arthur reaches.',s:[28,22,16,9],src:['fd']},
+{n:'Payhawk',a:'$280M',u:280,r:'Series C',l:'Goldman Sachs Alternatives',d:'2026-11-18',hq:'London, UK',t:'cards',w:'Spend management and corporate cards. Valued at $2B.',y:'Big budget and bigger rivals: Ramp just raised $3B. Needs a louder voice in payments circles.',s:[30,15,16,12],src:['ff']},
+{n:'Procuros',a:'$22.4M',u:22.4,r:'Series A',l:'XAnge',d:'2026-10-06',hq:'Hamburg, DE',t:'b2b',w:'Automated, transparent B2B transactions between businesses.',y:'Adjacent to payments rather than core, so lower on the list, but a clean Series A.',s:[22,25,12,8],src:['pr2']}
+];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=c=>c.dd||(()=>{const[y,m,d]=c.d.split('-').map(Number);return d+' '+M[m-1]+' '+y})();
+const tot=c=>c.s.reduce((a,b)=>a+b,0);
+const id=c=>'c-'+c.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+D.forEach(c=>{c.f=tot(c);c.id=id(c)});
+
+/* KPIs */
+const sum=D.reduce((a,c)=>a+c.u,0);
+document.getElementById('kSum').textContent='$'+Math.floor(sum)+'M';
+const best=[...D].sort((a,b)=>b.f-a.f)[0];
+document.getElementById('kTop').textContent=best.f;
+document.getElementById('kTopN').textContent='top fit, '+best.n;
+
+/* Radar */
+const svg=document.getElementById('radarSvg');
+const keys=Object.keys(T);
+const ns='http://www.w3.org/2000/svg';
+let g='<defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18ff8f" stop-opacity="0"/><stop offset="1" stop-color="#18ff8f" stop-opacity=".35"/></linearGradient></defs>';
+g+='<circle cx="200" cy="200" r="180" fill="#0f1a13"/>';
+[45,90,135,180].forEach(r=>g+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#1f3a28" stroke-width="1.5"/>`);
+keys.forEach((k,i)=>{const a=(i/keys.length)*Math.PI*2-Math.PI/2;g+=`<line x1="200" y1="200" x2="${200+180*Math.cos(a)}" y2="${200+180*Math.sin(a)}" stroke="#1f3a28" stroke-width="1.5"/>`});
+g+='<g class="sweep"><path d="M200 200 L380 200 A180 180 0 0 0 327.3 72.7 Z" fill="url(#sw)"/></g>';
+const by={};D.forEach(c=>(by[c.t]=by[c.t]||[]).push(c));
+keys.forEach((k,i)=>{
+  const a0=(i/keys.length)*Math.PI*2-Math.PI/2,span=Math.PI*2/keys.length;
+  const L=by[k]||[];
+  L.forEach((c,j)=>{
+    const a=a0+span*(j+1)/(L.length+1);
+    const r=18+(100-c.f)*4.6;
+    const x=200+r*Math.cos(a),y=200+r*Math.sin(a);
+    const hot=c.f>=88;
+    g+=`<g class="dot" tabindex="0" role="link" data-id="${c.id}" aria-label="${c.n}, fit ${c.f}"><circle class="c" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot?7:5.5}" fill="${hot?'#18ff8f':'#8fdcb0'}"/>${hot?`<text x="${(c.lp?x-10:x+10).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${c.lp?'end':'start'}" fill="#e9fff2" font-family="Inter,sans-serif" font-size="13" font-weight="700">${c.n}</text>`:''}</g>`;
+  });
+});
+g+='<circle cx="200" cy="200" r="6" fill="#18ff8f"/>';
+const lab=['Stablecoin','Cards','Cross-border','B2B infra','Merchants'];
+keys.forEach((k,i)=>{const a=((i+.5)/keys.length)*Math.PI*2-Math.PI/2;const x=200+150*Math.cos(a),y=200+150*Math.sin(a);g+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" fill="#5f8a6f" font-family="Inter,sans-serif" font-size="12" font-weight="600">${lab[i]}</text>`});
+svg.innerHTML=g;
+
+/* Filters + cards */
+let theme='all';
+const chips=document.getElementById('chips');
+chips.innerHTML=[['all','All 17'],...keys.map(k=>[k,T[k]])].map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+const cards=document.getElementById('cards'),q=document.getElementById('q'),sortEl=document.getElementById('sort');
+const lbl=['Payments core','Stage','Freshness','Story'],mx=[40,25,20,15];
+function card(c){
+  return `<article class="card" id="${c.id}">
+  <div class="ch"><div class="sc" title="Fit score">${c.f}</div><div><h3>${c.n}</h3><div class="meta">${c.hq} · ${fmt(c)}</div></div></div>
+  <div class="amt"><b>${c.a}</b><span>${c.r}</span><span>Lead: ${c.l}</span></div>
+  <div><span class="tag">${T[c.t]}</span></div>
+  <p>${c.w}</p>
+  <div class="pitch"><strong>Why Monyz, why now</strong>${c.y}</div>
+  <div class="brk">${c.s.map((v,i)=>`<span>${lbl[i]}</span><i><u style="width:${v/mx[i]*100}%"></u></i><span>${v}/${mx[i]}</span>`).join('')}</div>
+  <div class="src">Source: ${c.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${S[s][0]}</a>`).join(', ')}</div>
+  </article>`;
+}
+function render(){
+  const s=q.value.trim().toLowerCase();
+  let L=D.filter(c=>(theme==='all'||c.t===theme)&&(!s||(c.n+' '+c.hq+' '+c.w).toLowerCase().includes(s)));
+  const o=sortEl.value;
+  L.sort((a,b)=>o==='amt'?b.u-a.u:o==='new'?b.d.localeCompare(a.d):b.f-a.f);
+  cards.innerHTML=L.length?L.map(card).join(''):'<div class="empty">No company matches. Try another theme or search.</div>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;theme=b.dataset.k;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+q.addEventListener('input',render);sortEl.addEventListener('change',render);
+render();
+
+function jump(cid){
+  theme='all';q.value='';chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));render();
+  const el=document.getElementById(cid);if(!el)return;
+  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2200);
+}
+svg.addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)jump(d.dataset.id)});
+svg.addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(d.dataset.id)}});
+
+/* Posts */
+const P=[
+{h:'Coinflow',x:`AI agents can buy in seconds.
+Merchants still wait days to get paid.
+
+Coinflow just raised $42M to close that gap.
+
+→ Led by HSG, with Cohen Private Ventures and Lightspeed Faction
+→ Valued at more than $500M
+→ The bet: take cards and wires, settle on stablecoin rails
+
+Here's the quiet part:
+the round closed in July. They told the world in December.
+
+Checkout is turning into a machine-to-machine moment.
+Whoever settles fastest wins the merchant.
+
+Source: Fortune, Stablecoin Insider
+
+Follow the money.`},
+{h:'IPID',x:`Former SWIFT people left SWIFT
+to fix one of banking's oldest problems:
+money sent to the wrong account.
+
+IPID just raised $16M in a Series A.
+
+→ Led by Foundation Capital
+→ Citi and HSBC are on the cap table
+→ Founded 2021, Singapore
+
+The product is simple:
+check the account before the money moves.
+Fewer failed transfers. Less fraud.
+
+When the big banks fund the startup fixing their rails,
+pay attention.
+
+Source: DealStreetAsia
+
+Follow the money.`},
+{h:'Ziina',x:`From splitting dinner bills
+to a $52M Series B.
+
+Ziina, Dubai.
+
+2022 → a peer-to-peer payments app
+2023 → a payment gateway for small businesses
+2024 → $22M Series A
+2025 → Tap to Pay on phones
+2026 → $52M Series B, co-led by Altos Ventures and Spice Expeditions
+
+The Gulf playbook:
+win people first, then win their merchants.
+
+Source: Ziina's public funding history, Startup Meridian
+
+Follow the money.`}
+];
+document.getElementById('pgrid').innerHTML=P.map((p,i)=>`<div class="post"><div class="ph"><div class="logo" aria-hidden="true">MO</div><div><b>Draft for Arthur's feed</b><small>Topic: ${p.h}</small></div></div><pre id="p${i}">${p.x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><button class="copy" data-i="${i}">Copy draft</button></div>`).join('');
+document.getElementById('pgrid').addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(P[b.dataset.i].x);b.textContent='Copied'}catch(err){b.textContent='Select the text to copy'}
+  setTimeout(()=>b.textContent='Copy draft',1800);
+});
+
+/* Score distribution */
+const bands=[['90 and up',90,101],['80 to 89',80,90],['70 to 79',70,80],['Below 70',0,70]];
+const maxN=Math.max(...bands.map(([,lo,hi])=>D.filter(c=>c.f>=lo&&c.f<hi).length));
+document.getElementById('dist').innerHTML=bands.map(([n,lo,hi])=>{const L=D.filter(c=>c.f>=lo&&c.f<hi);return `<div class="drow"><span>${n}</span><i title="${L.map(c=>c.n).join(', ')}"><u style="width:${L.length/maxN*100}%"></u></i><span>${L.length}</span></div><div class="meta" style="margin:-2px 0 10px 8.2em">${L.map(c=>c.n).join(', ')}</div>`}).join('');
+
+/* Sources */
+document.getElementById('srcs').innerHTML=Object.values(S).map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')+'<li><a href="https://monyz.co/" target="_blank" rel="noopener">monyz.co</a>, services and client list</li>';
+}
+</script>
+</body>
+</html>
