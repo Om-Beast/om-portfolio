@@ -1,3 +1,1 @@
-{
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
+{"rewrites": [{"source": "/monyz", "destination": "/monyz.html"}, {"source": "/monyz/", "destination": "/monyz.html"}, {"source": "/(.*)", "destination": "/index.html"}]}
