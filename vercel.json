@@ -1,1 +1,24 @@
-{"rewrites": [{"source": "/monyz", "destination": "/monyz.html"}, {"source": "/monyz/", "destination": "/monyz.html"}, {"source": "/(.*)", "destination": "/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/monyz",
+      "destination": "/monyz.html"
+    },
+    {
+      "source": "/monyz/",
+      "destination": "/monyz.html"
+    },
+    {
+      "source": "/talendy-match",
+      "destination": "/talendy-match.html"
+    },
+    {
+      "source": "/talendy-match/",
+      "destination": "/talendy-match.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

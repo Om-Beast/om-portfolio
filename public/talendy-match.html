@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talendy Match demo</title>
+<meta name="claude:search" content="An animated demo tool that matches a student's resume against an internship job description from a Japanese company. You paste or upload a resume, pick or edit a job description, and get a match score with evidence, skill gaps and a short English and Japanese profile. A batch view ranks a sample student cohort by college. Similar to an applicant tracking or recruiting match tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f4ec);--soft:light-dark(#4a4f57,#a9c2b4);--mist:light-dark(#eafaf2,#0e2219);--line:light-dark(#d9e6df,#1f3a2d);--green:#00a862;--deep:light-dark(#007a47,#3ddc97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer;font-weight:600}
+button.go{background:#ff4d3d;border-color:#ff4d3d;color:#fff;box-shadow:0 6px 18px rgba(255,77,61,.35);transition:transform .2s}
+button.go:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,#03251a,#064a33);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px)}
+.hero h1 span{color:#ffb020}
+.hero p{margin:16px 0 0;max-width:58ch;color:#cfe9dc;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.cta .a1{background:#ff4d3d;color:#fff;box-shadow:0 8px 24px rgba(255,77,61,.35);transition:transform .2s}
+.cta .a1:hover{transform:translateY(-2px)}
+.cta .a2{border:1px solid rgba(255,255,255,.35);color:#fff}
+.by{font-size:14px;color:#9fc9b4;margin-top:20px}.by a{color:#ffb020}
+.art{width:100%;height:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}
+.bob.d2{animation-delay:-1.3s}.bob.d3{animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.spin{transform-origin:470px 120px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-origin:470px 120px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.dash{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Indian talent to Japanese roles, <span>matched in seconds</span></h1>
+      <p>Paste a resume, pick a job description, and see the fit with evidence from the resume, the gaps, and a short profile in English and Japanese that a recruiter in Japan can read right away.</p>
+      <div class="cta"><a class="a1" href="#tool">Try the matcher</a><a class="a2" href="#batch">See the college view</a></div>
+      <div class="by">Independent demo inspired by Talendy, not affiliated with Tech Japan.<br>Built by Om Ji Kesharwani · <a href="https://omkesharwani.vercel.app/">Portfolio</a> · <a href="https://github.com/Om-Beast">GitHub</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 600 440" role="img" aria-label="Student profiles travelling along an arc from India to Japan under a rising sun">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ff2f45"/></linearGradient>
+        <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4d3d"/></linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b6b48"/><stop offset="1" stop-color="#044231"/></linearGradient>
+        <path id="route" d="M110 330 C 200 120, 360 90, 470 250"/>
+      </defs>
+      <g class="spin" opacity=".35">
+        <g fill="#ffb020">
+          <rect x="466" y="-20" width="8" height="70" rx="4"/><rect x="466" y="190" width="8" height="70" rx="4"/>
+          <rect x="350" y="116" width="70" height="8" rx="4"/><rect x="520" y="116" width="70" height="8" rx="4"/>
+          <rect x="466" y="-20" width="8" height="70" rx="4" transform="rotate(45 470 120)"/><rect x="466" y="190" width="8" height="70" rx="4" transform="rotate(45 470 120)"/>
+          <rect x="350" y="116" width="70" height="8" rx="4" transform="rotate(45 470 120)"/><rect x="520" y="116" width="70" height="8" rx="4" transform="rotate(45 470 120)"/>
+        </g>
+      </g>
+      <circle class="pulse" cx="470" cy="120" r="62" fill="url(#sun)"/>
+      <path d="M0 440 L0 360 C 120 320, 220 380, 330 345 C 430 312, 520 330, 600 300 L600 440 Z" fill="url(#hill)"/>
+      <path d="M0 440 L0 400 C 150 370, 300 420, 600 380 L600 440 Z" fill="#03251a" opacity=".8"/>
+      <use href="#route" fill="none" stroke="url(#arc)" stroke-width="4" class="dash"/>
+      <circle cx="110" cy="330" r="14" fill="#ffb020" class="ping"/>
+      <circle cx="110" cy="330" r="12" fill="#ffb020" stroke="#fff" stroke-width="3"/>
+      <text x="110" y="370" fill="#fff" font-family="Space Grotesk" font-size="18" text-anchor="middle">India</text>
+      <circle cx="470" cy="250" r="14" fill="#ff4d3d" class="ping"/>
+      <circle cx="470" cy="250" r="12" fill="#fff" stroke="#ff4d3d" stroke-width="5"/>
+      <text x="470" y="290" fill="#fff" font-family="Space Grotesk" font-size="18" text-anchor="middle">Japan</text>
+      <g id="travellers">
+        <g><rect x="-34" y="-20" width="68" height="40" rx="9" fill="#fff"/><circle cx="-18" cy="0" r="9" fill="#ffb020"/><rect x="-4" y="-8" width="28" height="5" rx="2.5" fill="#0b6b48"/><rect x="-4" y="3" width="20" height="5" rx="2.5" fill="#cfe9dc"/>
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion></g>
+        <g><rect x="-34" y="-20" width="68" height="40" rx="9" fill="#fff"/><circle cx="-18" cy="0" r="9" fill="#ff4d3d"/><rect x="-4" y="-8" width="28" height="5" rx="2.5" fill="#0b6b48"/><rect x="-4" y="3" width="20" height="5" rx="2.5" fill="#cfe9dc"/>
+          <animateMotion dur="6s" begin="-2s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion></g>
+        <g><rect x="-34" y="-20" width="68" height="40" rx="9" fill="#fff"/><circle cx="-18" cy="0" r="9" fill="#3ddc97"/><rect x="-4" y="-8" width="28" height="5" rx="2.5" fill="#0b6b48"/><rect x="-4" y="3" width="20" height="5" rx="2.5" fill="#cfe9dc"/>
+          <animateMotion dur="6s" begin="-4s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion></g>
+      </g>
+      <g font-family="Inter" font-size="15" font-weight="600">
+        <g class="bob"><rect x="20" y="60" width="96" height="34" rx="17" fill="#3ddc97"/><text x="68" y="82" text-anchor="middle" fill="#03251a">Python</text></g>
+        <g class="bob d2"><rect x="150" y="20" width="120" height="34" rx="17" fill="#ffb020"/><text x="210" y="42" text-anchor="middle" fill="#03251a">Kubernetes</text></g>
+        <g class="bob d3"><rect x="30" y="170" width="84" height="34" rx="17" fill="#fff"/><text x="72" y="192" text-anchor="middle" fill="#03251a">AI / ML</text></g>
+        <g class="bob d2"><rect x="490" y="205" width="96" height="34" rx="17" fill="#fff"/><text x="538" y="228" text-anchor="middle" fill="#ff2f45" font-family="Noto Sans JP">日本語 N5</text></g>
+        <g class="bob"><rect x="300" y="300" width="128" height="40" rx="20" fill="#ff4d3d"/><text x="364" y="326" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="18">95% match</text></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.pane label{display:block;font-weight:600;margin-bottom:8px}
+.pane textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--mist);resize:vertical;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;flex:1 1 220px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#status{min-height:20px}
+</style>
+<section class="band" id="tool">
+  <div class="wrap tool">
+    <div class="pane">
+      <div class="row">
+        <label for="resume" style="margin:0;flex:1">Student resume</label>
+        <button class="file" type="button">Upload PDF or TXT<input id="upload" type="file" accept=".pdf,.txt" aria-label="Upload resume file"></button>
+      </div>
+      <textarea id="resume" spellcheck="false">Aarav Mehta
+B.Tech Computer Science, IIIT Jabalpur, graduating 2027
+Skills: Python, FastAPI, PostgreSQL, Redis, Docker, Git, Linux, React
+
+Projects
+- RideShare API: REST APIs in FastAPI with PostgreSQL, deployed with Docker on AWS ECS
+- Voice tutor app: speech to text with Whisper and an LLM for feedback, 300 users
+- Contributed to an open source Kubernetes scheduler project
+
+Languages: English, Hindi, Japanese (JLPT N5, learning)</textarea>
+      <p class="note" id="status">Sample resume shown. Paste or upload your own.</p>
+    </div>
+    <div class="pane">
+      <div class="row">
+        <label for="preset" style="margin:0">Job description</label>
+        <select id="preset" aria-label="Choose a sample job description"></select>
+      </div>
+      <textarea id="jd" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="go" id="run" type="button">Match</button>
+        <span class="note">Sample job descriptions from made-up companies. Edit freely: lines under "Required" and "Preferred" are read separately.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.result{background:var(--green);color:#fff}
+.result .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.big{font:700 clamp(64px,12vw,120px)/1 "Space Grotesk",sans-serif}
+.verdict{font:700 24px/1.2 "Space Grotesk",sans-serif;margin-top:8px}
+.result p{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border-radius:999px;padding:4px 12px;font-size:14px;background:rgba(255,255,255,.2)}
+.chip.miss{background:#0b0b10;color:#fff}
+.chip{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.result{background:linear-gradient(120deg,#00a862,#00c07a 55%,#0b8f5a)}
+.result h3{font-size:18px;margin-top:16px}
+.result h3:first-child{margin-top:0}
+</style>
+<section class="band result" aria-live="polite">
+  <div class="wrap">
+    <div>
+      <div class="big" id="score"></div>
+      <div class="verdict" id="verdict"></div>
+      <p id="summary"></p>
+    </div>
+    <div>
+      <h3>Required skills</h3><div class="chips" id="must"></div>
+      <h3>Preferred skills</h3><div class="chips" id="nice"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{padding:10px 0;border-bottom:1px solid var(--line);animation:rise .5s ease both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+.ev b{color:var(--deep)}
+.ev q{color:var(--soft);display:block;font-size:15px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--mist)}
+.card p{margin:0 0 12px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.card .row{margin:16px 0 0}
+</style>
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Why this score</h2>
+      <ul class="ev" id="evidence"></ul>
+    </div>
+    <div>
+      <h2>Profile for the recruiter</h2>
+      <div class="card">
+        <p id="pen"></p>
+        <p class="jp" id="pjp" lang="ja"></p>
+        <div class="row"><button type="button" id="copy">Copy both</button><span class="note" id="copied"></span></div>
+      </div>
+      <p class="note">Japanese text is built from a fixed template, so it stays accurate without an outside API.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.batch{background:var(--mist)}
+.bars{display:grid;gap:12px;margin-bottom:28px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#ffb020,#ff4d3d);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.s{font-weight:700;color:var(--deep)}
+</style>
+<section class="band batch" id="batch">
+  <div class="wrap">
+    <h2 id="bh">Which partner college fits this role best</h2>
+    <p class="note" style="margin:-8px 0 20px">Sample cohort of 12 made-up students, scored against the job description above. Average match by college:</p>
+    <div class="bars" id="bars"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>College</th><th>Match</th><th>Gaps</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+</section>
+
+<style>
+footer .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+footer h3{font-size:18px;margin-bottom:6px}
+footer p{margin:0;color:var(--soft)}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Skill extraction</h3><p>A taxonomy of about 40 skills with synonyms (k8s, Kueue and Helm count as Kubernetes; ECS and S3 count as AWS) reads both texts.</p></div>
+      <div><h3>Weighted score</h3><p>Required skills are 75% of the score and preferred skills 25%. Each match keeps the resume line that proves it.</p></div>
+      <div><h3>Bilingual profile</h3><p>Name, college, year, top skills, fit and Japanese level go into a short English and Japanese summary.</p></div>
+      <div><h3>Next step</h3><p>Plug in an LLM for free-text reasoning and the real Talendy job data for live matching.</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SK=[
+['Python',/\bpython\b/i],['JavaScript',/\bjavascript\b/i],['TypeScript',/\btypescript\b/i],['Java',/\bjava\b(?!script)/i],
+['C++',/c\+\+|\bcpp\b/i],['Go',/\bgolang\b|\bgo\b(?=\s*[,)\/|]|\s*$)/im],['SQL',/\bsql\b|postgres|mysql|sqlite/i],
+['PostgreSQL',/postgres/i],['MongoDB',/mongo/i],['Redis',/\bredis\b/i],['REST APIs',/\brest(ful)?\b|\bapis?\b/i],
+['FastAPI',/fastapi/i],['Django',/django/i],['Flask',/\bflask\b/i],['Node.js',/\bnode\.?js\b|\bexpress(\.js)?\b/i],
+['React',/\breact\b/i],['Next.js',/next\.?js/i],['Docker',/docker/i],['Kubernetes',/kubernetes|\bk8s\b|kueue|kyverno|\bhelm\b/i],
+['AWS',/\baws\b|amazon web services|\bec2\b|\becs\b|\becr\b|\bs3\b|\blambda\b/i],['GCP',/\bgcp\b|google cloud/i],
+['CI/CD',/ci\/cd|github actions|jenkins|gitlab ci/i],['Git',/\bgit\b|github/i],['Linux',/linux|ubuntu|\bbash\b/i],
+['Machine learning',/machine learning|\bml\b|scikit|sklearn/i],['PyTorch',/pytorch|\btorch\b/i],['TensorFlow',/tensorflow|keras/i],
+['Computer vision',/computer vision|opencv|\byolo\b|image (classification|segmentation)/i],
+['LLMs',/\bllms?\b|\bgpt|openai|langchain|\brag\b|gemini/i],['NLP',/\bnlp\b|natural language/i],
+['Speech AI',/speech|\bstt\b|\btts\b|whisper|\bvoice\b/i],['ROS',/\bros2?\b/i],['Testing',/\btesting\b|pytest|\bjest\b|unit tests?/i],
+['System design',/system design|microservices|distributed/i],['Open source',/open[- ]source|\bcncf\b/i],
+['Japanese',/japanese|jlpt|日本語|nihongo/i]
+];
+
+const JDS=[
+{n:'Backend Engineer Intern · Mobility AI startup, Tokyo',t:`Backend Engineer Intern (3 months, Tokyo or remote)
+We build route planning APIs for delivery fleets.
+
+Required:
+Python, REST APIs, SQL, Docker, Git
+
+Preferred:
+Kubernetes, AWS, FastAPI, Go, basic Japanese`},
+{n:'Full-stack Intern · Fintech SaaS, Osaka',t:`Full-stack Intern (Osaka, hybrid)
+Help build dashboards for small business accounting.
+
+Required:
+JavaScript, TypeScript, React, Node.js, SQL
+
+Preferred:
+Next.js, AWS, testing with Jest, Japanese (JLPT N4+)`},
+{n:'ML Engineer Intern · Robotics deep-tech, Nagoya',t:`ML Engineer Intern (Nagoya, on-site)
+Perception models for warehouse robots.
+
+Required:
+Python, PyTorch, machine learning, computer vision, Linux
+
+Preferred:
+C++, ROS, Docker, Japanese`}
+];
+
+const COHORT=[
+['Riya S.','IIT Hyderabad','Python, PyTorch, OpenCV, Linux, C++, ROS, machine learning'],
+['Karthik V.','IIT Hyderabad','Java, Spring, SQL, Docker, Git, Kubernetes, AWS'],
+['Neha P.','IIT Hyderabad','Python, FastAPI, PostgreSQL, Docker, Git, REST APIs, JLPT N4 Japanese'],
+['Aditya K.','IIIT Jabalpur','Python, Django, SQL, REST APIs, Docker, Git, Linux'],
+['Sneha R.','IIIT Jabalpur','JavaScript, TypeScript, React, Node.js, MongoDB, Git'],
+['Kabir J.','IIIT Jabalpur','Python, FastAPI, Docker, AWS ECS, Kubernetes, Kueue, Git, LLMs, voice'],
+['Ishaan M.','NIT Trichy','C++, Python, machine learning, TensorFlow, Linux'],
+['Pooja T.','NIT Trichy','JavaScript, React, Next.js, Node.js, SQL, Jest testing'],
+['Rahul D.','NIT Trichy','Go, Docker, Kubernetes, GCP, Git, REST APIs'],
+['Tanvi G.','IIT Bombay','Python, PyTorch, computer vision, Docker, Linux, Japanese JLPT N3'],
+['Arjun N.','IIT Bombay','TypeScript, React, Node.js, PostgreSQL, AWS, Git'],
+['Meera L.','IIT Bombay','Python, SQL, REST APIs, Flask, Git, Docker']
+].map(([name,college,skills])=>({name,college,skills}));
+
+const found=t=>SK.filter(([,r])=>r.test(t)).map(([k])=>k);
+
+function parseJD(t){
+  const must=new Set(),nice=new Set();let sec='must',any=false;
+  for(const line of t.split(/\n/)){
+    if(/^\s*(required|must|requirements)/i.test(line)){sec='must';any=true;continue}
+    if(/^\s*(preferred|nice|bonus|plus)/i.test(line)){sec='nice';any=true;continue}
+    if(!any)continue;
+    found(line).forEach(k=>(sec==='must'?must:nice).add(k));
+  }
+  if(!any)found(t).forEach(k=>must.add(k));
+  nice.forEach(k=>must.has(k)&&nice.delete(k));
+  return {must:[...must],nice:[...nice]};
+}
+
+function score(resume,jd){
+  const have=new Set(found(resume));
+  const mm=jd.must.filter(k=>have.has(k)),nm=jd.nice.filter(k=>have.has(k));
+  const s=(jd.must.length?75*mm.length/jd.must.length:75)+(jd.nice.length?25*nm.length/jd.nice.length:25);
+  return {s:Math.round(s),mm,nm,gm:jd.must.filter(k=>!have.has(k)),gn:jd.nice.filter(k=>!have.has(k)),have};
+}
+
+function evidence(resume,k){
+  const r=SK.find(x=>x[0]===k)[1];
+  const ls=resume.split(/\n/).filter(l=>r.test(l));
+  const line=ls.find(l=>!/^\s*(skills|tech|languages)\b/i.test(l))||ls[0]||'';
+  const t=line.replace(/^[\s\-•*]+/,'').trim();
+  return t.length>110?t.slice(0,107)+'…':t;
+}
+
+function profile(resume){
+  const lines=resume.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const name=(lines[0]||'The candidate').replace(/[|,].*$/,'').slice(0,40);
+  const cm=resume.match(/\b(IIT|IIIT|NIT|IIM)[A-Za-z ]{0,14}?(?=[,\n.(]|$)|[A-Z][A-Za-z ]+University/m);
+  const college=cm?cm[0].trim():'';
+  const ym=resume.match(/\b20(2\d|3\d)\b/);const year=ym?ym[0]:'';
+  const jm=resume.match(/JLPT\s*N[1-5]/i);const jlpt=jm?jm[0].toUpperCase().replace(/\s+/,' '):'';
+  return {name,college,year,jlpt};
+}
+
+const still=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+if(still)document.querySelector('.art')?.pauseAnimations?.();
+let raf;function countUp(to){cancelAnimationFrame(raf);const el=$('score');if(still){el.textContent=to+'%';return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-(1-k)**3))+'%';if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function render(){
+  const resume=$('resume').value,jd=parseJD($('jd').value),r=score(resume,jd),p=profile(resume);
+  countUp(r.s);
+  $('verdict').textContent=r.s>=75?'Strong match':r.s>=50?'Possible match':'Low match';
+  $('summary').textContent=`Meets ${r.mm.length} of ${jd.must.length} required and ${r.nm.length} of ${jd.nice.length} preferred skills.`+(r.gm.length?` Biggest gap: ${r.gm[0]}.`:'');
+  const chips=(ok,miss)=>ok.map((k,i)=>`<span class="chip" style="animation-delay:${i*60}ms">✓ ${esc(k)}</span>`).join('')+miss.map((k,i)=>`<span class="chip miss" style="animation-delay:${(ok.length+i)*60}ms">✗ ${esc(k)}</span>`).join('')||'<span class="chip">None listed</span>';
+  $('must').innerHTML=chips(r.mm,r.gm);$('nice').innerHTML=chips(r.nm,r.gn);
+  const ev=[...r.mm,...r.nm].map((k,i)=>`<li style="animation-delay:${i*50}ms"><b>${esc(k)}</b><q>${esc(evidence(resume,k))}</q></li>`);
+  const gaps=[...r.gm,...r.gn].map(k=>`<li><b>Missing: ${esc(k)}</b><q>${k==='Japanese'?'Suggest a JLPT N5 course before joining.':'Not found in the resume. Worth asking about in the interview.'}</q></li>`);
+  $('evidence').innerHTML=ev.concat(gaps).join('')||'<li>No skills found yet. Paste a resume above.</li>';
+  const top=[...r.have].filter(k=>k!=='Japanese').slice(0,5);
+  const where=[p.college,p.year&&('class of '+p.year)].filter(Boolean).join(', ');
+  $('pen').textContent=`${p.name}${where?' ('+where+')':''} works mainly with ${top.join(', ')||'no listed skills'}. Fit for this role: ${r.s}%, meeting ${r.mm.length} of ${jd.must.length} required skills${r.gm.length?'; missing '+r.gm.join(', '):''}. Japanese: ${p.jlpt||'not stated'}.`;
+  const jwhere=[p.college,p.year&&(p.year+'年卒業予定')].filter(Boolean).join('、');
+  $('pjp').textContent=`${p.name}さん${jwhere?'（'+jwhere+'）':''}。主なスキル：${top.join('、')||'記載なし'}。本ポジションとのマッチ度は${r.s}%で、必須要件${jd.must.length}項目中${r.mm.length}項目を満たしています。${r.gm.length?'不足している点：'+r.gm.join('、')+'。':''}日本語レベル：${p.jlpt||'記載なし'}。`;
+  renderBatch(jd);
+}
+
+function renderBatch(jd){
+  const rows=COHORT.map(c=>({...c,...score(c.skills,jd)})).sort((a,b)=>b.s-a.s);
+  const by={};rows.forEach(x=>(by[x.college]??=[]).push(x.s));
+  const avg=Object.entries(by).map(([c,a])=>[c,Math.round(a.reduce((p,q)=>p+q,0)/a.length)]).sort((a,b)=>b[1]-a[1]);
+  $('bh').textContent=`${avg[0][0]} fits this role best, at ${avg[0][1]}% on average`;
+  $('bars').innerHTML=avg.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><div class="track"><div class="fill" data-w="${v}"></div></div><span>${v}%</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+  $('tbody').innerHTML=rows.slice(0,8).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.college)}</td><td class="s">${x.s}%</td><td>${esc(x.gm.concat(x.gn).slice(0,3).join(', ')||'None')}</td></tr>`).join('');
+}
+
+$('preset').innerHTML=JDS.map((j,i)=>`<option value="${i}">${esc(j.n)}</option>`).join('');
+$('jd').value=JDS[0].t;
+$('preset').addEventListener('change',e=>{$('jd').value=JDS[+e.target.value].t;render()});
+$('run').addEventListener('click',render);
+let tm;['resume','jd'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,400)}));
+
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('pen').textContent+'\n\n'+$('pjp').textContent);$('copied').textContent='Copied'}
+  catch{$('copied').textContent='Copy was blocked. Select the text instead.'}
+});
+
+$('upload').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('status').textContent='Reading '+f.name+'…';
+  try{
+    let text='';
+    if(/\.pdf$/i.test(f.name)){
+      if(!window.pdfjsLib)throw new Error('pdf');
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      for(let i=1;i<=doc.numPages;i++){
+        const c=await (await doc.getPage(i)).getTextContent();let last=null;
+        c.items.forEach(it=>{const y=Math.round(it.transform[5]);text+=(last!==null&&y!==last?'\n':' ')+it.str;last=y});
+        text+='\n';
+      }
+    }else text=await f.text();
+    $('resume').value=text.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+    $('status').textContent='Loaded '+f.name+'.';render();
+  }catch(err){$('status').textContent='Could not read that file here. Paste the resume text instead.'}
+});
+
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
